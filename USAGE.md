@@ -1,6 +1,6 @@
 # QUBY Sticker Kit
 
-මෙම Git-only package එක public QUBY preview packs 4කින් stickers 107ක්, emoji mappings, JSON metadata, public source URLs සහ web developer usage examples එකට ලබා දෙයි. Website source code එකක් මෙහි නැහැ.
+මෙම Git-only package එක public QUBY preview packs 5කින් stickers 136ක්, emoji mappings, JSON metadata, public source URLs සහ web developer usage examples එකට ලබා දෙයි. Website source code එකක් මෙහි නැහැ.
 
 ## Included packs
 
@@ -8,6 +8,7 @@
 - QUBY 1: 30 stickers
 - QUBY 3: 17 stickers
 - QUBY 22: 30 stickers
+- QUBY 24: 29 stickers
 
 ## Package contents
 
@@ -17,8 +18,9 @@ quby-sticker-kit/
 ├── packs/
 │   ├── quby-1/                # 30 assets + pack attribution
 │   ├── quby-3/                # 17 assets + pack attribution
-│   └── quby-22/               # 30 assets + pack attribution
-├── stickers.json              # combined 107-item catalog
+│   ├── quby-22/               # 30 assets + pack attribution
+│   └── quby-24/               # 29 assets + pack attribution
+├── stickers.json              # combined 136-item catalog
 ├── ATTRIBUTION.json           # original QUBY 2 attribution
 └── USAGE.md
 ```
@@ -131,10 +133,10 @@ function selectSticker(id: string) {
 
 ## Accessibility and performance
 
-Keep the supplied `alt` text, width, height, and `loading="lazy"` attributes. Use the emoji as a visible label or an `aria-label`, not as the only description of the image. For 107 assets, use a responsive grid, lazy loading, pagination, or virtualization rather than rendering every large preview at once.
+Keep the supplied `alt` text, width, height, and `loading="lazy"` attributes. Use the emoji as a visible label or an `aria-label`, not as the only description of the image. For 136 assets, use a responsive grid, lazy loading, pagination, or virtualization rather than rendering every large preview at once.
 
 ## Attribution and permissions
 
-The exact Telegram pack from the original request was not publicly catalogued. This package therefore uses public preview catalogs from [Stickers Cloud QUBY 2](https://stickers.cloud/en/pack/quby-2-9), [QUBY 1](https://stickers.cloud/en/pack/quby-1-6), [QUBY 3](https://stickers.cloud/en/pack/quby-3-2), and [QUBY 22](https://stickers.cloud/en/pack/quby-22). Each pack directory includes an attribution file, and every combined catalog entry preserves its source URL.
+The exact Telegram pack from the original request was not publicly catalogued. This package therefore uses public preview catalogs from [Stickers Cloud QUBY 2](https://stickers.cloud/en/pack/quby-2-9), [QUBY 1](https://stickers.cloud/en/pack/quby-1-6), [QUBY 3](https://stickers.cloud/en/pack/quby-3-2), [QUBY 22](https://stickers.cloud/en/pack/quby-22), and [QUBY 24](https://stickers.cloud/en/pack/quby-24). Each pack directory includes an attribution file, and every combined catalog entry preserves its source URL.
 
 These are public preview assets, not a claim of ownership. Verify the creator's permission before commercial redistribution, keep attribution files with the assets, and do not remove source information. No Telegram bot token is needed by this package.

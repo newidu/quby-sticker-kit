@@ -1,6 +1,6 @@
 # QUBY Sticker Kit
 
-A Git-only collection of 107 public QUBY preview stickers with curated emoji mappings, pack-aware JSON metadata, source URLs, and developer integration examples. It contains no website source code.
+A Git-only collection of 136 public QUBY preview stickers with curated emoji mappings, pack-aware JSON metadata, source URLs, and developer integration examples. It contains no website source code.
 
 ## Packs
 
@@ -10,7 +10,8 @@ A Git-only collection of 107 public QUBY preview stickers with curated emoji map
 | QUBY 1 | 30 |
 | QUBY 3 | 17 |
 | QUBY 22 | 30 |
-| **Total** | **107** |
+| QUBY 24 | 29 |
+| **Total** | **136** |
 
 The combined catalog is [`stickers.json`](stickers.json). The detailed usage guide is [`USAGE.md`](USAGE.md). Every additional pack directory includes its own public-source attribution metadata.
 
