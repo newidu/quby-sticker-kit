@@ -1,45 +1,55 @@
 # QUBY Sticker Kit
 
-මෙම package එක public QUBY preview stickers 30ක්, ඒවාට ගැළපෙන emoji mapping, JSON metadata, source URLs සහ web developer usage examples එකට ලබා දෙයි.
+මෙම Git-only package එක public QUBY preview packs 4කින් stickers 107ක්, emoji mappings, JSON metadata, public source URLs සහ web developer usage examples එකට ලබා දෙයි. Website source code එකක් මෙහි නැහැ.
+
+## Included packs
+
+- QUBY 2: 30 stickers
+- QUBY 1: 30 stickers
+- QUBY 3: 17 stickers
+- QUBY 22: 30 stickers
 
 ## Package contents
 
 ```text
 quby-sticker-kit/
-├── stickers/
-│   ├── quby-2-01.webp
-│   ├── quby-2-02.webp
-│   └── ... quby-2-30.webp
-├── stickers.json
-├── ATTRIBUTION.json
+├── stickers/                  # QUBY 2 assets
+├── packs/
+│   ├── quby-1/                # 30 assets + pack attribution
+│   ├── quby-3/                # 17 assets + pack attribution
+│   └── quby-22/               # 30 assets + pack attribution
+├── stickers.json              # combined 107-item catalog
+├── ATTRIBUTION.json           # original QUBY 2 attribution
 └── USAGE.md
 ```
 
-`stickers.json` එකේ හැම sticker එකකටම `id`, `name`, `emoji`, `mood`, `type`, `format`, `dimensions`, local `file` path එක, public `source` URL එක සහ `catalog` URL එක තියෙනවා.
+`stickers.json` එකේ හැම sticker එකකටම `id`, `pack`, `packTitle`, `name`, `emoji`, `mood`, `type`, `format`, `dimensions`, local `file` path, public `source` URL සහ `catalog` URL එක තියෙනවා. Emoji mapping එක developer-friendly curated label එකක්; එය original Telegram emoji metadata එකක් ලෙස අදහස් නොකරන්න.
 
 ## JSON example
 
 ```json
 {
-  "id": 1,
-  "name": "Soft hello",
+  "id": "quby-3-01",
+  "pack": "quby-3",
+  "packTitle": "QUBY 3",
+  "name": "Quby 3 sticker 1",
   "emoji": "👋",
-  "mood": "Greeting",
+  "mood": "Quby expression",
   "type": "Static",
   "format": "WEBP",
   "dimensions": "256 × 256",
-  "file": "stickers/quby-2-01.webp"
+  "file": "packs/quby-3/quby-3-01.webp"
 }
 ```
 
 ## Plain HTML
 
-Copy the `stickers/` folder into your website's public/static directory and use the JSON `file` value as the image path:
+Copy the `stickers/` and `packs/` folders into your website's public/static directory and use the JSON `file` value as the image path:
 
 ```html
 <img
-  src="/stickers/quby-2-01.webp"
-  alt="Soft hello 👋"
+  src="/packs/quby-3/quby-3-01.webp"
+  alt="Quby 3 sticker 1 👋"
   width="256"
   height="256"
   loading="lazy"
@@ -49,9 +59,9 @@ Copy the `stickers/` folder into your website's public/static directory and use 
 The emoji can be displayed next to a sticker picker label:
 
 ```html
-<button type="button" data-sticker-id="1">
+<button type="button" data-sticker-id="quby-3-01">
   <span aria-hidden="true">👋</span>
-  <span>Soft hello</span>
+  <span>Quby 3 sticker 1</span>
 </button>
 ```
 
@@ -90,27 +100,28 @@ export function StickerGrid() {
 }
 ```
 
-## Search by emoji or mood
+## Filter by pack, emoji, or mood
 
 ```ts
 const matches = stickerPack.stickers.filter((sticker) =>
-  `${sticker.emoji} ${sticker.name} ${sticker.mood}`
+  `${sticker.pack} ${sticker.emoji} ${sticker.name} ${sticker.mood}`
     .toLowerCase()
     .includes(searchText.toLowerCase())
 );
 ```
 
-## Generate a sticker picker
+## Generate a sticker picker selection
 
-Use the `id` as the stable value in your UI and send that ID to your application when a user selects a sticker:
+Use the string `id` as the stable value in your UI:
 
 ```ts
-function selectSticker(id: number) {
+function selectSticker(id: string) {
   const sticker = stickerPack.stickers.find((item) => item.id === id);
   if (!sticker) return;
 
   return {
     id: sticker.id,
+    pack: sticker.pack,
     emoji: sticker.emoji,
     src: `/${sticker.file}`,
     alt: `${sticker.name} ${sticker.emoji}`,
@@ -120,10 +131,10 @@ function selectSticker(id: number) {
 
 ## Accessibility and performance
 
-Keep the supplied `alt` text, width, height, and `loading="lazy"` attributes. Use the emoji as a visible label or an `aria-label`, not as the only description of the image. If you render all 30 assets at once, use a responsive grid and lazy loading; for very large libraries, add pagination or virtualization.
+Keep the supplied `alt` text, width, height, and `loading="lazy"` attributes. Use the emoji as a visible label or an `aria-label`, not as the only description of the image. For 107 assets, use a responsive grid, lazy loading, pagination, or virtualization rather than rendering every large preview at once.
 
 ## Attribution and permissions
 
-The exact Telegram pack from the original request was not publicly catalogued. This package therefore contains the public QUBY 2 preview collection listed at [Stickers Cloud](https://stickers.cloud/en/pack/quby-2-9). Every asset's public source URL is preserved in `ATTRIBUTION.json`.
+The exact Telegram pack from the original request was not publicly catalogued. This package therefore uses public preview catalogs from [Stickers Cloud QUBY 2](https://stickers.cloud/en/pack/quby-2-9), [QUBY 1](https://stickers.cloud/en/pack/quby-1-6), [QUBY 3](https://stickers.cloud/en/pack/quby-3-2), and [QUBY 22](https://stickers.cloud/en/pack/quby-22). Each pack directory includes an attribution file, and every combined catalog entry preserves its source URL.
 
-These are public preview assets, not a claim of ownership. Verify the creator's permission before commercial redistribution, keep the attribution file with the assets, and do not remove source information. No Telegram bot token is needed by this package.
+These are public preview assets, not a claim of ownership. Verify the creator's permission before commercial redistribution, keep attribution files with the assets, and do not remove source information. No Telegram bot token is needed by this package.
